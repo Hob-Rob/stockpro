@@ -111,11 +111,11 @@ CREATE TABLE `users` (
 --
 -- Dumping data for table `users`
 --
-
+--use the hash.php to generate a hash password (ONLY FOR TEST PURPOSES!)
 INSERT INTO `users` (`id`, `email`, `password`, `role`) VALUES
-(1, 'Rob@123.com', '$2y$12$1MXL/5M6nrFgy4cMys/7C.MgmZiuF.bK.AzLZ6rmk6gO9aNGt5O9a', 'admin'),
-(2, 'admin@123.com', '$2y$12$1MXL/5M6nrFgy4cMys/7C.MgmZiuF.bK.AzLZ6rmk6gO9aNGt5O9a', 'user'),
-(3, 'admin@test.com', '$2y$12$1MXL/5M6nrFgy4cMys/7C.MgmZiuF.bK.AzLZ6rmk6gO9aNGt5O9a', 'user');
+(1, 'Rob@123.com', '', 'admin'),
+(2, 'admin@123.com', '', 'user'),
+(3, 'admin@test.com', '', 'user');
 
 --
 -- Indexes for dumped tables
