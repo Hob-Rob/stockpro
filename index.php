@@ -1,5 +1,6 @@
 <?php
 session_start();
+// final clean version (no markers!)
 
 // DB CONNECTION
 $conn = new mysqli("127.0.0.1", "root", "root", "stockpro");
@@ -116,6 +117,11 @@ if (isset($_POST['checkout'])) {
 }
 
 // ---------- PAGE ROUTING ----------
+
+require 'config.php';
+require 'functions.php';
+
+
 $page = $_GET['page'] ?? 'dashboard';
 ?>
 
@@ -126,6 +132,7 @@ $page = $_GET['page'] ?? 'dashboard';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body class="bg-light">
+
 
 <!-- NAVBAR -->
 <nav class="navbar navbar-dark bg-dark">
@@ -528,5 +535,42 @@ if (ctx) {
 }
 </script>
 
+
+<?php include 'navbar.php'; ?>
+
+<div class="container mt-4">
+
+<?php
+switch ($page) {
+
+    case 'products':
+        include 'pages/products.php';
+        break;
+
+    case 'cart':
+        include 'pages/cart.php';
+        break;
+
+    case 'orders':
+        include 'pages/orders.php';
+        break;
+
+    case 'order_details':
+        include 'pages/order_details.php';
+        break;
+
+    case 'admin':
+        include 'pages/admin.php';
+        break;
+
+    default:
+        include 'pages/dashboard.php';
+        break;
+}
+?>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>

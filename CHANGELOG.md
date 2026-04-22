@@ -142,6 +142,112 @@ StockPro is an inventory and sales management system built using PHP, MySQL, HTM
   * Revenue per product
   * Aggregated sales data
 
+<<<<<<< HEAD
+=======
+
+➕ 🔄 Recent Changes (Post-Refactor Enhancements)
+
+12. 🧱 Modular Architecture Refactor
+Split monolithic index.php into modular structure:
+/pages/dashboard.php
+/pages/products.php
+/pages/cart.php
+/pages/orders.php
+/pages/order_details.php
+/pages/admin.php
+Introduced central routing system using switch($page)
+Improved code organisation and separation of concerns
+Reduced code duplication and improved maintainability
+
+13. 🛠️ File Structure & Include Fixes
+Fixed missing file extension issue (functions → functions.php)
+Implemented require_once for safe file inclusion
+Introduced absolute paths using __DIR__
+Prevented direct access to internal pages
+Resolved include path issues across subdirectories
+
+14. 📊 Dashboard Fixes & Enhancements
+Fixed Chart.js not rendering due to missing data scope
+Restored $dates and $totals in modular dashboard
+Added conditional rendering when no sales data exists
+Improved dashboard stability after refactor
+
+15. 🛒 Cart & Orders Page Restoration
+Rebuilt missing cart.php page after refactor
+Rebuilt missing orders.php page
+Restored:
+Cart display logic
+Order listing
+Order item breakdown
+Fixed routing issues causing blank pages
+
+16. 🖼️ Product Image Handling Improvements
+Restored product image rendering in product cards
+Fixed broken image paths after folder restructuring
+Added proper image scaling using object-fit
+Ensured consistent image display across pages
+
+17. ⚠️ Stock Control System (Major Fix)
+Prevented adding out-of-stock items to cart
+Prevented cart quantity exceeding available stock
+Added server-side validation for stock during checkout
+Prevented negative stock values in database
+Added SQL safeguard (stock >= qty) during updates
+Cleaned corrupted stock values (negative → 0)
+
+18. 🎛️ Admin Panel Enhancements (CRUD Upgrade)
+Added inline product editing functionality
+Implemented full CRUD:
+Create (Add product)
+Read (View products)
+Update (Edit product)
+Delete (Remove product)
+Added dynamic edit forms per product
+Introduced JavaScript toggle system for inline editing
+
+19. 🖼️ Image Upload in Edit Mode
+Added ability to update product images during edit
+Implemented conditional image replacement logic:
+Keeps existing image if none uploaded
+Replaces image if new file provided
+Added preview of current image in edit form
+Improved file handling and upload structure
+
+20. 🎨 Admin UI Improvements
+Added low stock indicators (badge system)
+Improved product table readability
+Added inline feedback messages (success/error alerts)
+Enhanced usability of admin controls
+
+21. 🧪 Bug Fixes (Post-Refactor)
+Fixed checkAuth() undefined error in admin panel
+Fixed missing page errors after modularisation
+Fixed broken navigation between pages
+Fixed misplaced HTML (--- causing rendering issues)
+Fixed JavaScript not executing due to missing elements
+Fixed chart disappearing due to missing variables
+Fixed image upload path issues (/pages/ vs root)
+🧠 Updated Summary
+
+The system has now been further improved with:
+
+Modular architecture (clean separation of pages)
+Full CRUD admin functionality
+Robust stock control system
+Improved file handling and image management
+Increased system stability after refactor
+✅ Status Update
+
+👉 System is now production-structured and portfolio-ready
+
+Includes:
+
+Clean architecture ✅
+Full admin control ✅
+Secure stock handling ✅
+Stable UI & routing ✅
+
+>>>>>>> a0a2ad6 (Major refactor: modular structure, admin panel, stock fixes, image upload, analytics improvements)
 ---
 
 # 🐛 Bug Fixes
