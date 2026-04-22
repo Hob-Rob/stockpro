@@ -102,7 +102,11 @@ StockPro/
 ### 1. Clone the repository
 
 ```bash
+<<<<<<< HEAD
 git clone https://github.com/yourusername/stockpro.git
+=======
+git clone https://github.com/Hob-Rob/stockpro.git
+>>>>>>> a0a2ad6 (Major refactor: modular structure, admin panel, stock fixes, image upload, analytics improvements)
 cd stockpro
 ```
 
